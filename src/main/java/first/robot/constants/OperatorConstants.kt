@@ -1,4 +1,4 @@
-import first.robot.constants.DriveTrianConstants
+import first.robot.constants.DriveTrainConstants
 import first.robot.subsystems.drive.DriveTrain
 import org.wpilib.command3.button.CommandXboxController
 
@@ -12,9 +12,9 @@ object OperatorConstants {
         val controller = CommandXboxController(0)
         
         driveTrain.defaultCommand = driveTrain.drive(
-            { -MathUtil.applyDeadband(controller.leftX, kDeadBand) * DriveTrianConstants.kSpeedFactor }, 
-            { -MathUtil.applyDeadband(controller.leftY, kDeadBand) * DriveTrianConstants.kSpeedFactor },
-            { -MathUtil.applyDeadband(controller.leftY, kDeadBand) * DriveTrianConstants.kRotationFactor }
+            { -MathUtil.applyDeadband(controller.leftX, kDeadBand) * DriveTrainConstants.kSpeedFactor }, 
+            { -MathUtil.applyDeadband(controller.leftY, kDeadBand) * DriveTrainConstants.kSpeedFactor },
+            { -MathUtil.applyDeadband(controller.leftY, kDeadBand) * DriveTrainConstants.kRotationFactor }
         )
         
         return controller

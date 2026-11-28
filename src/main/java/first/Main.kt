@@ -4,10 +4,11 @@
 
 package first
 
+import first.robot.Robot
 import org.wpilib.framework.OpModeRobot
 
-import first.robot.Robot
-
-fun main() {
-    OpModeRobot.startRobot { Robot() }
+class Main {
+    fun main() {
+        OpModeRobot.startRobot { Robot() }
+    }
 }

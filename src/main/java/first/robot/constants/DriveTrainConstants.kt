@@ -3,7 +3,6 @@ package first.robot.constants
 import com.revrobotics.spark.config.SparkMaxConfig
 import org.wpilib.math.geometry.Translation2d
 import org.wpilib.units.Units
-import org.wpilib.units.measure.Distance
 import kotlin.math.PI
 
 
@@ -22,23 +21,23 @@ import kotlin.math.PI
  * 
  */
 
-object DriveTrianConstants {
+object DriveTrainConstants {
     
     const val kFrontLeftForwardId = 0
-    const val kFrontRightForwardId = 0
-    const val kBackLeftForwardId = 0
-    const val kBackRightForwardId = 0
+    const val kFrontRightForwardId = 1
+    const val kBackLeftForwardId = 2
+    const val kBackRightForwardId = 3
     
-    const val kFrontLeftSteerId = 0 
-    const val kFrontRightSteerId = 0
-    const val kBackLeftSteerId = 0 
-    const val kBackRightSteerId = 0
+    const val kFrontLeftSteerId = 4 
+    const val kFrontRightSteerId = 5
+    const val kBackLeftSteerId = 6
+    const val kBackRightSteerId = 7
     
     
     // this only if its a tangent to a circle. 
     
     // meters
-    const val kTrackWidth = 1.0
+    private const val kTrackWidth = 1.0
     
     val kFrontLeftTranslation: Translation2d = Translation2d(1.0, 1.0) * kTrackWidth
     val kFrontRightTranslation: Translation2d = Translation2d(1.0, -1.0) * kTrackWidth

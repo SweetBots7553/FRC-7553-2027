@@ -1,7 +1,7 @@
 package first.robot.subsystems.drive
 
 
-import first.robot.constants.DriveTrianConstants
+import first.robot.constants.DriveTrainConstants
 import org.wpilib.command3.Command
 import org.wpilib.command3.Mechanism
 import org.wpilib.hardware.bus.CANPort
@@ -12,39 +12,39 @@ object DriveTrain : Mechanism {
     // configuration of modules
     
     private val frontLeftModule: SparkModule = SparkModule(
-        DriveTrianConstants.kFrontLeftTranslation, 
+        DriveTrainConstants.kFrontLeftTranslation, 
         CANPort.CAN_S0, // CAN hat port
-        DriveTrianConstants.kFrontLeftForwardId, 
-        DriveTrianConstants.kFrontLeftSteerId
+        DriveTrainConstants.kFrontLeftForwardId, 
+        DriveTrainConstants.kFrontLeftSteerId
     )
         
     private val frontRightModule: SparkModule = SparkModule(
-        DriveTrianConstants.kFrontRightTranslation,
+        DriveTrainConstants.kFrontRightTranslation,
         CANPort.CAN_S0,
-        DriveTrianConstants.kFrontRightForwardId,
-        DriveTrianConstants.kFrontRightSteerId
+        DriveTrainConstants.kFrontRightForwardId,
+        DriveTrainConstants.kFrontRightSteerId
     )
     
     private val backLeftModule: SparkModule = SparkModule(
-        DriveTrianConstants.kBackLeftTranslation,
+        DriveTrainConstants.kBackLeftTranslation,
         CANPort.CAN_S0,
-        DriveTrianConstants.kBackLeftForwardId,
-        DriveTrianConstants.kBackLeftSteerId
+        DriveTrainConstants.kBackLeftForwardId,
+        DriveTrainConstants.kBackLeftSteerId
     )
     
     private val backRightModule: SparkModule = SparkModule(
-        DriveTrianConstants.kBackRightTranslation,
+        DriveTrainConstants.kBackRightTranslation,
         CANPort.CAN_S0,
-        DriveTrianConstants.kBackRightForwardId,
-        DriveTrianConstants.kBackRightSteerId
+        DriveTrainConstants.kBackRightForwardId,
+        DriveTrainConstants.kBackRightSteerId
     )
     
     // config sparks
     init {
-        frontLeftModule.config(DriveTrianConstants.kFrontLeftForwardConfig, DriveTrianConstants.kFrontLeftSteerConfig)
-        frontRightModule.config(DriveTrianConstants.kFrontRightForwardConfig, DriveTrianConstants.kFrontRightSteerConfig)
-        backLeftModule.config(DriveTrianConstants.kBackLeftForwardConfig, DriveTrianConstants.kBackLeftSteerConfig)
-        backRightModule.config(DriveTrianConstants.kBackRightForwardConfig, DriveTrianConstants.kBackRightSteerConfig)
+        frontLeftModule.config(DriveTrainConstants.kFrontLeftForwardConfig, DriveTrainConstants.kFrontLeftSteerConfig)
+        frontRightModule.config(DriveTrainConstants.kFrontRightForwardConfig, DriveTrainConstants.kFrontRightSteerConfig)
+        backLeftModule.config(DriveTrainConstants.kBackLeftForwardConfig, DriveTrainConstants.kBackLeftSteerConfig)
+        backRightModule.config(DriveTrainConstants.kBackRightForwardConfig, DriveTrainConstants.kBackRightSteerConfig)
     }
     
     // updates the states and then applies them
