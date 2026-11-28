@@ -17,6 +17,12 @@ public class ModuleState {
     private Rotation2d currentAngle; 
     private LinearVelocity currentVelocity; 
 
+    /**
+     * Holds information of a swerve module 
+     * 
+     * @param angle the angle of the state
+     * @param velocity the velocity of the state
+     */
     ModuleState(Rotation2d angle, LinearVelocity velocity) {
         this.currentAngle = angle; 
         this.currentVelocity = velocity; 
@@ -30,6 +36,13 @@ public class ModuleState {
         return currentVelocity; 
     }
 
+    /**
+     * 
+     * Gets the vectors of each module according to their relative position on the chassis, from the center. 
+     * 
+     * @param speeds the speeds of the chassis
+     * @param modules the modules that are being used in the drivetrain. 
+     */
     static void updateStates(ChassisVelocities speeds, SwerveModule... modules) {
         Stream<SwerveModule> m = Arrays.stream(modules);
 
@@ -38,6 +51,13 @@ public class ModuleState {
 
     // add field relative vector :3
 
+    /**
+     * 
+     * Gets the vectors of each module according to their relative position on the chassis, from the center. 
+     * 
+     * @param speeds the speeds of the chassis
+     * @param modules the modules that are being used in the drivetrain. 
+     */
     static void updateStates(ChassisVelocities speeds, Stream<SwerveModule> modules) {
         modules.forEach(m -> {
             Translation2d position = m.modulePosition;
@@ -60,11 +80,21 @@ public class ModuleState {
         });
     }
 
+
+
+    /**
+     * applies the current state a module is holding.
+     * @param modules the modules that are being used in the drivetrain. 
+     */
     static void applyStates(SwerveModule... modules) {
         Stream<SwerveModule> m = Arrays.stream(modules);
         applyStates(m);
     }
 
+    /**
+     * applies the current state a module is holding.
+     * @param modules the modules that are being used in the drivetrain. 
+     */
     static void applyStates(Stream<SwerveModule> modules) {
         modules.forEach(m -> {
             m.applyState();
