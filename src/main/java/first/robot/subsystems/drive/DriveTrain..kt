@@ -8,10 +8,12 @@ import org.wpilib.hardware.bus.CANPort
 import org.wpilib.math.kinematics.ChassisVelocities
 
 object DriveTrain : Mechanism {
-
+    
+    // configuration of modules
+    
     private val frontLeftModule: SparkModule = SparkModule(
         DriveTrianConstants.kFrontLeftTranslation, 
-        CANPort.CAN_S0,
+        CANPort.CAN_S0, // CAN hat port
         DriveTrianConstants.kFrontLeftForwardId, 
         DriveTrianConstants.kFrontLeftSteerId
     )
@@ -37,6 +39,7 @@ object DriveTrain : Mechanism {
         DriveTrianConstants.kBackRightSteerId
     )
     
+    // config sparks
     init {
         frontLeftModule.config(DriveTrianConstants.kFrontLeftForwardConfig, DriveTrianConstants.kFrontLeftSteerConfig)
         frontRightModule.config(DriveTrianConstants.kFrontRightForwardConfig, DriveTrianConstants.kFrontRightSteerConfig)
@@ -44,11 +47,13 @@ object DriveTrain : Mechanism {
         backRightModule.config(DriveTrianConstants.kBackRightForwardConfig, DriveTrianConstants.kBackRightSteerConfig)
     }
     
+    // updates the states and then applies them
     private fun drive(speeds: ChassisVelocities) {
         ModuleState.updateStates(speeds, frontLeftModule, frontRightModule, backLeftModule, backRightModule)
         ModuleState.applyStates(frontLeftModule, frontRightModule, backLeftModule, backRightModule)
     }
     
+    // command for drive
     fun drive(x: () -> Double, y: () -> Double, r: () -> Double): Command {
         return run { coRoutine ->
             drive(ChassisVelocities(x(), y(),r()))

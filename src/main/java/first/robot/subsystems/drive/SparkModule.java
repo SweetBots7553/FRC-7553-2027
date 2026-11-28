@@ -36,7 +36,7 @@ public class SparkModule extends SwerveModule {
 
     @Override
     void applyState() {
-        ModuleState state = this.getModuleState();
+        ModuleState state = this.getOptimizedModuleState(); 
 
         // converts into rotations
         double steerPositionSetpoint = state.getAngle().getRadians() / ModuleConversionsConstants.INSTANCE.getKSteerPositionConversionFactor();

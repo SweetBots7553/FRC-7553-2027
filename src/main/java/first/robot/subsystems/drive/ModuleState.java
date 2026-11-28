@@ -1,5 +1,6 @@
 package first.robot.subsystems.drive;
 
+import static org.wpilib.units.Units.MetersPerSecond;
 import static org.wpilib.units.Units.Radians;
 
 import java.util.Arrays;
@@ -14,8 +15,8 @@ import org.wpilib.units.measure.LinearVelocity;
 
 public class ModuleState {
 
-    private Rotation2d currentAngle; 
-    private LinearVelocity currentVelocity; 
+    private final Rotation2d currentAngle; 
+    private final LinearVelocity currentVelocity; 
 
     /**
      * Holds information of a swerve module 
@@ -36,6 +37,7 @@ public class ModuleState {
         return currentVelocity; 
     }
 
+
     /**
      * 
      * Gets the vectors of each module according to their relative position on the chassis, from the center. 
@@ -49,8 +51,6 @@ public class ModuleState {
         updateStates(speeds, m);
     }
 
-    // add field relative vector :3
-
     /**
      * 
      * Gets the vectors of each module according to their relative position on the chassis, from the center. 
@@ -60,7 +60,7 @@ public class ModuleState {
      */
     static void updateStates(ChassisVelocities speeds, Stream<SwerveModule> modules) {
         modules.forEach(m -> {
-            Translation2d position = m.modulePosition;
+            Translation2d position = m.getModulePosition();
     
             double x = position.getX(); 
             double y = position.getY(); 
@@ -71,7 +71,7 @@ public class ModuleState {
             double speed = Math.hypot(modX, modY); 
             Angle angle = Radians.of(Math.atan2(modY, modX)); 
 
-            m.setModuleState(
+            m.setHoldingModuleState(
                 new ModuleState(
                     new Rotation2d(angle), 
                     LinearVelocity.ofBaseUnits(speed, Units.MetersPerSecond)
@@ -79,8 +79,6 @@ public class ModuleState {
             );
         });
     }
-
-
 
     /**
      * applies the current state a module is holding.
@@ -97,7 +95,7 @@ public class ModuleState {
      */
     static void applyStates(Stream<SwerveModule> modules) {
         modules.forEach(m -> {
-            m.applyState();
+            m.apply();
         });
     }
 }

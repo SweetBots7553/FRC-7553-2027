@@ -6,6 +6,22 @@ import org.wpilib.units.Units
 import org.wpilib.units.measure.Distance
 import kotlin.math.PI
 
+
+/*
+ * TODO: 
+ *  get CANIDS
+ *  invert coresponding motors
+ *  PID tuning 
+ *  Position wrapping tuning
+ *  Translation Positions 
+ *  Feedforward tuning
+ * 
+ *  Conversions
+ *  gear ratios
+ *  wheel diameters
+ * 
+ */
+
 object DriveTrianConstants {
     
     const val kFrontLeftForwardId = 0
@@ -18,12 +34,17 @@ object DriveTrianConstants {
     const val kBackLeftSteerId = 0 
     const val kBackRightSteerId = 0
     
-    val kFrontLeftTranslation: Translation2d = Translation2d()
-    val kFrontRightTranslation: Translation2d = Translation2d()
-    val kBackLeftTranslation: Translation2d = Translation2d()
-    val kBackRightTranslation: Translation2d = Translation2d()
-            
     
+    // this only if its a tangent to a circle. 
+    
+    // meters
+    const val kTrackWidth = 1.0
+    
+    val kFrontLeftTranslation: Translation2d = Translation2d(1.0, 1.0) * kTrackWidth
+    val kFrontRightTranslation: Translation2d = Translation2d(1.0, -1.0) * kTrackWidth
+    val kBackLeftTranslation: Translation2d = Translation2d(-1.0, 1.0) * kTrackWidth
+    val kBackRightTranslation: Translation2d = Translation2d(-1.0, -1.0) * kTrackWidth
+            
     // m/s
     const val kSpeedFactor = 5.0
     
@@ -45,6 +66,8 @@ object DriveTrianConstants {
             val config = SparkMaxConfig()  
             config.apply(baseConfig)          
             
+            config.closedLoop.pid(0.0, 0.0, 0.0)
+            
             return config  
         }
         
@@ -56,6 +79,8 @@ object DriveTrianConstants {
             config.closedLoop
                 .positionWrappingEnabled(true)
                 .positionWrappingInputRange(0.0, 1.0)
+                .pid(0.0, 0.0, 0.0)
+                
             
             return config
         }
@@ -133,8 +158,8 @@ object ModuleConversionsConstants {
     private const val kForwardGearRatio = 0.0
     private const val kSteerGearRatio = 0.0
     
-    private val kSteerDiameter: Distance get() = Units.Millimeter.of(0.0)
-    private val kForwardDiameter: Distance get() = Units.Millimeter.of(0.0)
+    private val kSteerDiameter = Units.Millimeter.of(0.0)
+    private val kForwardDiameter = Units.Millimeter.of(0.0)
     
     // conversion factors 
     
