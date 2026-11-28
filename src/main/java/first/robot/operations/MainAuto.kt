@@ -1,4 +1,5 @@
 import first.robot.subsystems.drive.DriveTrain
+import org.wpilib.command3.Scheduler
 import org.wpilib.opmode.Autonomous
 import org.wpilib.opmode.PeriodicOpMode
 
@@ -14,6 +15,8 @@ class MainAutomonus : PeriodicOpMode() {
     }
 
     override fun end() {
+
+        Scheduler.getDefault().cancelAll()
         super.end()
     }
 }

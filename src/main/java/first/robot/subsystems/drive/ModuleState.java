@@ -1,6 +1,5 @@
 package first.robot.subsystems.drive;
 
-import static org.wpilib.units.Units.MetersPerSecond;
 import static org.wpilib.units.Units.Radians;
 
 import java.util.Arrays;
@@ -13,7 +12,7 @@ import org.wpilib.units.Units;
 import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.LinearVelocity;
 
-public class ModuleState {
+public class ModuleState  {
 
     private final Rotation2d currentAngle; 
     private final LinearVelocity currentVelocity; 
@@ -94,8 +93,6 @@ public class ModuleState {
      * @param modules the modules that are being used in the drivetrain. 
      */
     static void applyStates(Stream<SwerveModule> modules) {
-        modules.forEach(m -> {
-            m.apply();
-        });
+        modules.forEach(m -> m.apply());
     }
 }
