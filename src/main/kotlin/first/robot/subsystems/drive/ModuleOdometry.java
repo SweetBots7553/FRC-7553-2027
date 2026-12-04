@@ -50,18 +50,16 @@ class ModuleOdometry implements AutoCloseable {
             double dx = deltaRotation.getCos() * deltaVelocity.in(MetersPerSecond) * dt; 
             double dy = deltaRotation.getSin() * deltaVelocity.in(MetersPerSecond) * dt; 
 
-
-            return new Twist2d();
+            return new Twist2d(dx, dy, 0.0);
         }).collect(Collectors.toList()); 
 
         modules.forEach(m -> m.updateLast());
 
         Rotation2d robotRotation = gyro.get();
 
+       
+        
 
-
-
-        currentPose = currentPose; 
     }
 
     synchronized void reset(Pose2d pose) {
@@ -70,11 +68,7 @@ class ModuleOdometry implements AutoCloseable {
     }
 
     synchronized Pose2d getCurrentPose() {
-        return currentPose.relativeTo(resetPose); 
-    }
-
-    Pose2d getResetPose() {
-        return resetPose; 
+        return currentPose; 
     }
 
     @Override 

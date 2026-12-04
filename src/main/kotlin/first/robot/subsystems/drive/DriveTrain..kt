@@ -42,16 +42,7 @@ object DriveTrain : Mechanism {
     )
 
     // config sparks
-    init {
-        frontLeftModule.config(DriveTrainConstants.kFrontLeftForwardConfig, DriveTrainConstants.kFrontLeftSteerConfig)
-        frontRightModule.config(
-            DriveTrainConstants.kFrontRightForwardConfig,
-            DriveTrainConstants.kFrontRightSteerConfig
-        )
-        backLeftModule.config(DriveTrainConstants.kBackLeftForwardConfig, DriveTrainConstants.kBackLeftSteerConfig)
-        backRightModule.config(DriveTrainConstants.kBackRightForwardConfig, DriveTrainConstants.kBackRightSteerConfig)
-    }
-
+ 
     // updates the states and then applies them
     private fun drive(speeds: ChassisVelocities) {
         ModuleState.updateStates(speeds, frontLeftModule, frontRightModule, backLeftModule, backRightModule)
