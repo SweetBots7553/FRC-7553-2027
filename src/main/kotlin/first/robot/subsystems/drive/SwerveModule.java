@@ -2,19 +2,20 @@ package first.robot.subsystems.drive;
 
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Translation2d;
+import org.wpilib.math.geometry.Twist2d;
+import org.wpilib.units.Units;
 import org.wpilib.units.measure.LinearVelocity;
 
-public abstract class SwerveModule {
+abstract class SwerveModule {
 
     // position of the module relative to the center of the chassis
     private final Translation2d modulePosition;
-    
+
     // the state that the module holds
-    private ModuleState holdingState;  
-    private ModuleState appliedState; 
+    private ModuleState holdingState, appliedState;  
 
     SwerveModule(Translation2d position) {
-        modulePosition = position; 
+        modulePosition = position;
     }
 
     abstract LinearVelocity getDriveVelocity(); 
@@ -35,7 +36,6 @@ public abstract class SwerveModule {
 
     abstract void applyState();
     
-
     Translation2d getModulePosition() {
         return modulePosition; 
     }
@@ -75,5 +75,21 @@ public abstract class SwerveModule {
         this.appliedState = state; 
     }
 
-    
+
+    private LinearVelocity lastDriveVelocity = new LinearVelocity(0, 0, Units.MetersPerSecond); 
+    private Rotation2d lastRotation = new Rotation2d(); 
+
+
+    LinearVelocity getVelocityDelta() {
+        return getDriveVelocity().minus(lastDriveVelocity);
+    }
+
+    Rotation2d getRotationDelta() {
+        return getSteerPosition().minus(lastRotation); 
+    }
+
+    void updateLast() {
+        lastDriveVelocity = getDriveVelocity();
+        lastRotation = getSteerPosition();         
+    }
 }

@@ -12,7 +12,7 @@ import org.wpilib.units.Units;
 import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.LinearVelocity;
 
-public class ModuleState  {
+class ModuleState  {
 
     private final Rotation2d currentAngle; 
     private final LinearVelocity currentVelocity; 
@@ -44,9 +44,8 @@ public class ModuleState  {
      * @param speeds the speeds of the chassis
      * @param modules the modules that are being used in the drivetrain. 
      */
-    static void updateStates(ChassisVelocities speeds, SwerveModule... modules) {
+    synchronized static void updateStates(ChassisVelocities speeds, SwerveModule... modules) {
         Stream<SwerveModule> m = Arrays.stream(modules);
-
         updateStates(speeds, m);
     }
 
@@ -57,8 +56,8 @@ public class ModuleState  {
      * @param speeds the speeds of the chassis
      * @param modules the modules that are being used in the drivetrain. 
      */
-    static void updateStates(ChassisVelocities speeds, Stream<SwerveModule> modules) {
-        modules.forEach(m -> {
+    synchronized static void updateStates(ChassisVelocities speeds, Stream<SwerveModule> modules) {
+        modules.parallel().forEach(m -> {
             Translation2d position = m.getModulePosition();
     
             double x = position.getX(); 
@@ -83,7 +82,7 @@ public class ModuleState  {
      * applies the current state a module is holding.
      * @param modules the modules that are being used in the drivetrain. 
      */
-    static void applyStates(SwerveModule... modules) {
+    synchronized static void applyStates(SwerveModule... modules) {
         Stream<SwerveModule> m = Arrays.stream(modules);
         applyStates(m);
     }
@@ -92,7 +91,7 @@ public class ModuleState  {
      * applies the current state a module is holding.
      * @param modules the modules that are being used in the drivetrain. 
      */
-    static void applyStates(Stream<SwerveModule> modules) {
-        modules.forEach(m -> m.apply());
+    synchronized static void applyStates(Stream<SwerveModule> modules) {
+        modules.parallel().forEach(m -> m.apply());
     }
 }

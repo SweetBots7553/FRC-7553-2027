@@ -17,7 +17,7 @@ import com.revrobotics.spark.config.SparkMaxConfig;
 import first.robot.constants.ModuleConversionsConstants;
 
 
-public class SparkModule extends SwerveModule {
+class SparkModule extends SwerveModule {
 
     private final SparkMax forwardMotor; 
     private final SparkMax steerMotor;
