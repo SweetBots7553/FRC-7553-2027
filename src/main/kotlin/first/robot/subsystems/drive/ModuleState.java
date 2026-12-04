@@ -57,7 +57,7 @@ class ModuleState  {
      * @param modules the modules that are being used in the drivetrain. 
      */
     synchronized static void updateStates(ChassisVelocities speeds, Stream<SwerveModule> modules) {
-        modules.parallel().forEach(m -> {
+        modules.forEach(m -> {
             Translation2d position = m.getModulePosition();
     
             double x = position.getX(); 

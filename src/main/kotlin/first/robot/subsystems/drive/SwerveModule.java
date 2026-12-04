@@ -29,30 +29,22 @@ abstract class SwerveModule {
 
     void apply() {
         if (!appliedState.equals(holdingState)) {
-            applyState();
+            applyState(getOptimizedModuleState());
             setAppliedModuleState(holdingState);
         }
     }
 
-    abstract void applyState();
+    abstract void applyState(ModuleState optimizedState);
     
     Translation2d getModulePosition() {
         return modulePosition; 
     }
 
-    ModuleState getHoldingModuleState() {
-        return holdingState;
-    }
-
-    ModuleState getAppliedModuleState() {
-        return appliedState;
-    }
-    
     /**
      * 
      * @return
      */
-    ModuleState getOptimizedModuleState() {
+    private ModuleState getOptimizedModuleState() {
         Rotation2d delta = holdingState.getAngle().minus(appliedState.getAngle()); 
 
         // if angle is more than 90 degrees then flip the direction of the motor and subtract 180 degrees. 
@@ -71,7 +63,7 @@ abstract class SwerveModule {
         this.holdingState = state; 
     }
 
-    void setAppliedModuleState(ModuleState state) {
+    private void setAppliedModuleState(ModuleState state) {
         this.appliedState = state; 
     }
 
