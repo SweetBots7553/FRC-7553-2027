@@ -1,5 +1,7 @@
 package first.robot.constants
 
+import com.ctre.phoenix6.configs.TalonFXConfiguration
+import com.revrobotics.spark.config.SparkBaseConfig
 import com.revrobotics.spark.config.SparkMaxConfig
 import org.wpilib.math.geometry.Translation2d
 import org.wpilib.units.Units
@@ -33,7 +35,6 @@ object DriveTrainConstants {
     const val kBackLeftSteerId = 6
     const val kBackRightSteerId = 7
 
-
     // this only if its a tangent to a circle. 
 
     // meters
@@ -49,122 +50,55 @@ object DriveTrainConstants {
 
     // r/s
     const val kRotationFactor = 1.0
-
-    private val baseConfig: SparkMaxConfig
+    
+    val kBaseSteeringConfig: SparkMaxConfig
         get() {
-            val config = SparkMaxConfig()
-
-            config.closedLoop.maxOutput(1.0)
+            val config = SparkMaxConfig()   
+            
             config.smartCurrentLimit(45)
-
-            return config
-        }
-
-    private val kForwardMotorConfig: SparkMaxConfig
-        get() {
-            val config = SparkMaxConfig()
-            config.apply(baseConfig)
-
+            config.idleMode(SparkBaseConfig.IdleMode.kCoast)
+            
+            // ensures that the swerve takes the sortest path.
+            config.closedLoop.positionWrappingEnabled(true)
+            config.closedLoop.positionWrappingInputRange(-0.2, 2.0)
+            
             config.closedLoop.pid(0.0, 0.0, 0.0)
-
+            
+            
             return config
         }
-
-    private val kSteerMotorConfig: SparkMaxConfig
+        
+    val kBaseDriveConfig: TalonFXConfiguration
         get() {
-            val config = SparkMaxConfig()
-            config.apply(baseConfig)
-
-            config.closedLoop
-                .positionWrappingEnabled(true)
-                .positionWrappingInputRange(0.0, 1.0)
-                .pid(0.0, 0.0, 0.0)
-
-
+            val config = TalonFXConfiguration()
+            
+            config.Slot0.kP = 0.0
+            config.Slot0.kI = 0.0
+            config.Slot0.kD = 0.0
+            
+            config.Feedback.SensorToMechanismRatio = ModuleConversionsConstants.kDriveGearRatio
+            
             return config
-        }
-
-
-    val kFrontLeftForwardConfig: SparkMaxConfig
-        get() {
-            val config = SparkMaxConfig()
-            config.apply(kForwardMotorConfig)
-
-            return config
-        }
-
-    val kFrontRightForwardConfig: SparkMaxConfig
-        get() {
-            val config = SparkMaxConfig()
-            config.apply(kForwardMotorConfig)
-
-            return config
-        }
-
-    val kBackLeftForwardConfig: SparkMaxConfig
-        get() {
-            val config = SparkMaxConfig()
-            config.apply(kForwardMotorConfig)
-
-            return config
-        }
-
-    val kBackRightForwardConfig: SparkMaxConfig
-        get() {
-            val config = SparkMaxConfig()
-            config.apply(kForwardMotorConfig)
-
-            return config
-        }
-
-    val kFrontLeftSteerConfig: SparkMaxConfig
-        get() {
-            val config = SparkMaxConfig()
-            config.apply(kSteerMotorConfig)
-
-            return config
-        }
-
-    val kFrontRightSteerConfig: SparkMaxConfig
-        get() {
-            val config = SparkMaxConfig()
-            config.apply(kSteerMotorConfig)
-
-            return config
-        }
-
-    val kBackLeftSteerConfig: SparkMaxConfig
-        get() {
-            val config = SparkMaxConfig()
-            config.apply(kSteerMotorConfig)
-
-            return config
-        }
-
-    val kBackRightSteerConfig: SparkMaxConfig
-        get() {
-            val config = SparkMaxConfig()
-            config.apply(kSteerMotorConfig)
-
-            return config
-        }
+        } 
+        
+    
+    
 }
 
 object ModuleConversionsConstants {
 
     // ratios
 
-    private const val kForwardGearRatio = 0.0
-    private const val kSteerGearRatio = 0.0
+    const val kDriveGearRatio = 0.0
+    const val kSteerGearRatio = 0.0
 
-    private val kSteerDiameter = Units.Millimeter.of(0.0)
-    private val kForwardDiameter = Units.Millimeter.of(0.0)
+    val kSteerDiameter = Units.Millimeter.of(0.0)
+    val kDriveDiameter = Units.Millimeter.of(0.0)
 
     // conversion factors 
 
-    val kForwardPositionCoversionFactor = (kForwardDiameter.`in`(Units.Meters) * PI) / kForwardGearRatio
-    val kForwardVelocityConversionFactor = kForwardPositionCoversionFactor / 60.0
+    val kDriveWheelCircumference = (kDriveDiameter.`in`(Units.Meters) * PI)
 
-    val kSteerPositionConversionFactor = (kSteerDiameter.`in`(Units.Meters) * PI) / kSteerGearRatio
+    val kSteerPositionConversionFactor = 1.0 / kSteerGearRatio
     val kSteerVelocityConversionFactor = kSteerPositionConversionFactor / 60.0
 }
