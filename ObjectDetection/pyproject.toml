@@ -1,0 +1,24 @@
+[project]
+name = "objectdetection"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "whiteswordv", email = "whiteswordv@sodalush@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "cscore>=1",
+    "flask>=3.1.3",
+    "ntcore>=0.1.7",
+    "pillow>=13.0.0",
+    "pynetworktables>=2021.0.0",
+    "ultralytics>=8.4.253",
+]
+
+[project.scripts]
+objectdetection = "objectdetection:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
