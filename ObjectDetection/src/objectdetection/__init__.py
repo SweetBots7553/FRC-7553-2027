@@ -1,6 +1,7 @@
 import time
 from networktables import NetworkTablesInstance
 from ultralytics import YOLO
+import PIL
 
 import cv2
 
@@ -14,27 +15,18 @@ def main() -> None:
 
     data_table = nt.getTable("CameraDataTable")
 
-    caps = get_video_captures()
+    model = YOLO("yolov8n.pt")
+    cap = cv2.VideoCapture(0)
 
     while running:
 
-        for c in caps:
-            ret, frame = c.read()
+        ret, frame = cap.read()
 
-            cv2.imshow("ah", frame)
+        if not ret:
+            break
+
+        res = model.predict(frame)
+
+        cv2.imshow("hello world", frame)
 
         time.sleep(1)
-
-
-def get_video_captures() -> list[cv2.VideoCapture]:
-    caps: list[cv2.VideoCapture] = []
-
-    for i in range(6):
-        cap = cv2.VideoCapture(i)
-
-        if cap.isOpened() and cap.read()[0]:
-            caps.append(cap)
-        else:
-            cap.release()
-
-    return caps
