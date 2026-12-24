@@ -1,21 +1,12 @@
-from typing import Iterator
-
 from networktables import NetworkTablesInstance
-from torch import Tensor
 from ultralytics import YOLO
-from ultralytics.engine.results import Results
-from PIL import Image, ImageDraw
 import numpy
-
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+import Unk
 
 import cv2
 
 
 def main() -> None:
-
-    running = True
-
     nt = NetworkTablesInstance.getDefault()
     nt.setServerTeam(7553)
     nt.startClient("ObjClient")
@@ -25,8 +16,7 @@ def main() -> None:
     caps: list[cv2.VideoCapture] = [cv2.VideoCapture(0)]
     model = YOLO("yolov8n.pt")
 
-    while running:
-
+    while True:
         for c in caps:
             update(model, c)
 
@@ -36,30 +26,22 @@ def main() -> None:
         c.release()
 
 
-def read_cap(capture: cv2.VideoCapture) -> Image.Image:
+def update(yolo: YOLO, cap: cv2.VideoCapture):
 
-    ret, frame = capture.read()
+    ret, frame = cap.read()
 
-    cvt = cv2.cvtColor(frame, cv2.COLOR_RGB2RGBA)
+    if not ret:
+        return
 
-    return Image.fromarray(cvt)
+    # drawing
 
+    for result in yolo.predict(frame):
+        boxes = result.boxes.xyxy.cpu().numpy().astype(int)
+        # names = result.names
 
-def draw(img: Image.Image, res: Iterator[Results | Tensor]):
-    draw_img = ImageDraw.Draw(img)
+        data = zip(boxes)
 
-    for r in res:
+        for ((x1, y1, x2, y2),) in data:
+            cv2.rectangle(frame, (x1, y1), (x2, y2), (255, 0, 0, 125), 2)
 
-        boxes = r.boxes.xyxy.cpu().numpy()
-
-        for x1, y1, x2, y2 in boxes:
-            draw_img.rectangle([x1, y1, x2, y2], outline=(255, 0, 0), width=3)
-
-
-def update(model: YOLO, cap: cv2.VideoCapture):
-    img = read_cap(cap)
-    res = iter(model.predict(img))
-    draw(img, res)
-
-    cv_img = numpy.array(img)
-    cv2.imshow(f"{cap.getBackendName()}", cv_img)
+    cv2.imshow("test", frame)
