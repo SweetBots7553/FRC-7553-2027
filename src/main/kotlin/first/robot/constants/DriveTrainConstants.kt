@@ -44,7 +44,6 @@ object DriveTrainConstants {
 
     const val kPigeonId = 0
 
-
     // m/s
     const val kSpeedFactor = 5.0
 
@@ -86,7 +85,6 @@ object DriveTrainConstants {
     private const val kDriveGearRatio = 0.0
     private const val kSteerGearRatio = 0.0
 
-    private val kSteerDiameter = Units.Millimeter.of(0.0)
     private val kDriveDiameter = Units.Millimeter.of(0.0)
 
     val kModuleConversions: ModuleConversions =

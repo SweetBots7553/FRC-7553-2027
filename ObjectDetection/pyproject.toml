@@ -10,6 +10,7 @@ requires-python = ">=3.13"
 dependencies = [
     "cscore>=1",
     "ntcore>=0.1.7",
+    "pyapriltags>=3.4.3.1",
     "pynetworktables>=2021.0.0",
     "ultralytics>=8.4.253",
 ]

@@ -1,47 +1,49 @@
 from networktables import NetworkTablesInstance
-from ultralytics import YOLO
-import numpy
-import Unk
-
 import cv2
+
+from objectdetection.april_detector import AprilDetector
+from objectdetection.object_detector import ObjectDetector
 
 
 def main() -> None:
+    team_number = 7553
+    client_name = "DetectionClient"
+
+    # network table
     nt = NetworkTablesInstance.getDefault()
-    nt.setServerTeam(7553)
-    nt.startClient("ObjClient")
+    nt.setServerTeam(team_number)
+    nt.startClient(client_name)
 
-    data_table = nt.getTable("CameraDataTable")
+    captures: list[cv2.VideoCapture] = [
+        # cv2.VideoCapture("test.mp4"),
+        cv2.VideoCapture("apriltagtest.mp4"),
+    ]
 
-    caps: list[cv2.VideoCapture] = [cv2.VideoCapture(0)]
-    model = YOLO("yolov8n.pt")
+    # april tag detection
+    april_family = "tag36h11"
+    april_size = 0.1651
+    # object detection
+    model_dataset = "yolov8n.pt"
+
+    detectors = create_captures(captures, april_family, april_size, model_dataset)
 
     while True:
-        for c in caps:
-            update(model, c)
+        for april_detector, object_detector in detectors:
+            april_detector.update()
+            object_detector.update()
 
         cv2.waitKey(60)
 
-    for c in caps:
-        c.release()
 
-
-def update(yolo: YOLO, cap: cv2.VideoCapture):
-
-    ret, frame = cap.read()
-
-    if not ret:
-        return
-
-    # drawing
-
-    for result in yolo.predict(frame):
-        boxes = result.boxes.xyxy.cpu().numpy().astype(int)
-        # names = result.names
-
-        data = zip(boxes)
-
-        for ((x1, y1, x2, y2),) in data:
-            cv2.rectangle(frame, (x1, y1), (x2, y2), (255, 0, 0, 125), 2)
-
-    cv2.imshow("test", frame)
+def create_captures(
+    captures: list[cv2.VideoCapture],
+    april_family: str,
+    april_size: float,
+    model_dataset: str,
+) -> list[tuple[AprilDetector, ObjectDetector]]:
+    detectors: list[tuple[AprilDetector, ObjectDetector]] = []
+    for cap in captures:
+        april_detector = AprilDetector(cap, april_family, april_size, (0, 0, 0, 0))
+        object_detector = ObjectDetector(cap, model_dataset)
+        detectors.append((april_detector, object_detector))
+    return detectors

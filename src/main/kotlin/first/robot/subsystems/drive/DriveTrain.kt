@@ -9,6 +9,7 @@ import first.robot.constants.DriveTrainConstants
 import org.wpilib.command3.Command
 import org.wpilib.command3.Mechanism
 import org.wpilib.hardware.bus.CANPort
+import org.wpilib.math.geometry.Pose2d
 import org.wpilib.math.geometry.Translation2d
 import org.wpilib.math.kinematics.ChassisVelocities
 import org.wpilib.math.kinematics.SwerveDriveKinematics
@@ -17,7 +18,7 @@ object DriveTrain : Mechanism {
 
     private val modules: List<Module>
     private val kinematics: SwerveDriveKinematics
-    private val odometry: Odometry
+    // private val telemetry: Telemetry
 
     init {
 
@@ -63,8 +64,10 @@ object DriveTrain : Mechanism {
         kinematics = SwerveDriveKinematics(*translations)
 
         // odometry
+        val odometry = Odometry(modules.toTypedArray(), kinematics)
 
-        odometry = Odometry(modules.toTypedArray(), kinematics)
+        // telemetry = Telemetry({}, odometry)
+
     }
 
     // config of motors
@@ -84,6 +87,4 @@ object DriveTrain : Mechanism {
     fun drive(x: () -> Double, y: () -> Double, r: () -> Double) = runRepeatedly {
         drive(ChassisVelocities(x(), y(), r()))
     }.named("drive")!!
-
-
 }
