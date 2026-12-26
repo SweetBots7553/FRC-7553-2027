@@ -28,7 +28,6 @@ import kotlin.math.PI
 
 object DriveTrainConstants {
 
-
     // meters
     private const val kTrackWidth = 1.0
 
@@ -37,10 +36,10 @@ object DriveTrainConstants {
     val kBackLeftTranslation: Translation2d = Translation2d(-1.0, 1.0) * kTrackWidth
     val kBackRightTranslation: Translation2d = Translation2d(-1.0, -1.0) * kTrackWidth
 
-    val kFrontLeftId = ModuleCANID(0, 1, CANPort.CAN_S2)
-    val kFrontRightId = ModuleCANID(2, 3, CANPort.CAN_S2)
-    val kBackLeftId = ModuleCANID(3, 4, CANPort.CAN_S2)
-    val kBackRightId = ModuleCANID(5, 6, CANPort.CAN_S2)
+    val kFrontLeftId = ModuleCANID(0, 1, 0, CANPort.CAN_S2)
+    val kFrontRightId = ModuleCANID(2, 3, 0, CANPort.CAN_S2)
+    val kBackLeftId = ModuleCANID(3, 4, 0, CANPort.CAN_S2)
+    val kBackRightId = ModuleCANID(5, 6, 0, CANPort.CAN_S2)
 
     const val kPigeonId = 0
 

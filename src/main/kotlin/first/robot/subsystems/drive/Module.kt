@@ -1,10 +1,9 @@
 package first.robot.subsystems.drive
 
 import com.ctre.phoenix6.CANBus
-import com.ctre.phoenix6.configs.FeedbackConfigs
 import com.ctre.phoenix6.configs.TalonFXConfiguration
-import com.ctre.phoenix6.controls.PositionDutyCycle
 import com.ctre.phoenix6.controls.VelocityDutyCycle
+import com.ctre.phoenix6.hardware.CANcoder
 import com.ctre.phoenix6.hardware.TalonFX
 import com.revrobotics.PersistMode
 import com.revrobotics.ResetMode
@@ -21,7 +20,7 @@ import kotlin.math.PI
 
 import org.wpilib.units.Units.Meters
 
-data class ModuleCANID(val driveCANID: Int, val steerCANID: Int, val canPort: CANPort)
+data class ModuleCANID(val driveCANID: Int, val steerCANID: Int, val canCoderID: Int, val canPort: CANPort)
 
 data class ModuleConversions(
     private val kDriveDiameter: Distance,
@@ -44,18 +43,16 @@ class Module(
     private val driveMotor: TalonFX = TalonFX(canID.driveCANID, CANBus(canID.canPort))
     private val steerMotor: SparkMax = SparkMax(canID.canPort, canID.steerCANID, SparkLowLevel.MotorType.kBrushless)
 
+    private val canEncoder: CANcoder = CANcoder(canID.canCoderID, CANBus(canID.canPort))
+
     init {
         driveMotor.configurator.apply(driveConfig)
         steerMotor.configure(steerConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters)
     }
 
     fun setVelocity(v: SwerveModuleVelocity) {
-
-        val currentAngle =
-            Rotation2d.fromRotations(steerMotor.encoder.position.get() * conversions.kSteerPositionConversionFactor)
-
         // flips the direction of the drive motor and subtracts 180deg if the angle is past 90deg
-        val optimized = v.optimize(currentAngle)
+        val optimized = v.optimize(angle)
 
         // converts it into rotations
         val velocityReq = VelocityDutyCycle(v.velocity / conversions.kDriveCircumference)
@@ -71,14 +68,24 @@ class Module(
         driveMotor.setControl(velocityReq)
     }
 
+    val angle: Rotation2d
+        get() = Rotation2d.fromRotations(
+            canEncoder.absolutePosition.valueAsDouble
+        )
+
+    val velocity: SwerveModuleVelocity
+        get() {
+            return SwerveModuleVelocity(
+                driveMotor.velocity.valueAsDouble * conversions.kDriveCircumference,
+                angle
+            )
+        }
+
     val position: SwerveModulePosition
         get() {
-            val p = SwerveModulePosition()
-
-            p.distance = driveMotor.velocity.valueAsDouble * conversions.kDriveCircumference
-            p.angle =
-                Rotation2d.fromRotations(steerMotor.encoder.position.get() * conversions.kSteerPositionConversionFactor)
-
-            return p
+            return SwerveModulePosition(
+                driveMotor.position.valueAsDouble * conversions.kDriveCircumference,
+                angle
+            )
         }
 }
