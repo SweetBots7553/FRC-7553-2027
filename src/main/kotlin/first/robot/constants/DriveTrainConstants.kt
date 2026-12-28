@@ -42,6 +42,7 @@ object DriveTrainConstants {
     val kBackRightId = ModuleCANID(5, 6, 0, CANPort.CAN_S2)
 
     const val kPigeonId = 0
+    val kPigeonCAN = CANPort.CAN_S2
 
     // m/s
     const val kSpeedFactor = 5.0

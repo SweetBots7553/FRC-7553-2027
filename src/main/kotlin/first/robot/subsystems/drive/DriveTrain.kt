@@ -13,15 +13,16 @@ import org.wpilib.math.geometry.Pose2d
 import org.wpilib.math.geometry.Translation2d
 import org.wpilib.math.kinematics.ChassisVelocities
 import org.wpilib.math.kinematics.SwerveDriveKinematics
+import org.wpilib.math.kinematics.SwerveModulePosition
+import org.wpilib.math.kinematics.SwerveModuleVelocity
 
-object DriveTrain : Mechanism {
+class DriveTrain : Mechanism {
 
     private val modules: List<Module>
     private val kinematics: SwerveDriveKinematics
-    // private val telemetry: Telemetry
+    private val odometry: Odometry
 
     init {
-
         // modules
         val frontleft = Module(
             DriveTrainConstants.kFrontLeftTranslation,
@@ -63,11 +64,7 @@ object DriveTrain : Mechanism {
 
         kinematics = SwerveDriveKinematics(*translations)
 
-        // odometry
-        val odometry = Odometry(modules.toTypedArray(), kinematics)
-
-        // telemetry = Telemetry({}, odometry)
-
+        odometry = Odometry(this, kinematics, Pose2d())
     }
 
     // config of motors
@@ -75,16 +72,29 @@ object DriveTrain : Mechanism {
     // updates the states and then applies them
     private fun drive(speeds: ChassisVelocities) {
         val velocities = kinematics.toSwerveModuleVelocities(speeds)
+        val pairing = velocities.zip(modules)
 
-        velocities.forEachIndexed { i, v ->
-            val m = modules[i]
-
-            m.setVelocity(v)
-        }
+        pairing.forEach { (v, m) -> m.setVelocity(v) }
     }
 
     // command for drive
     fun drive(x: () -> Double, y: () -> Double, r: () -> Double) = runRepeatedly {
         drive(ChassisVelocities(x(), y(), r()))
     }.named("drive")!!
+
+
+    fun update() {
+        odometry.update()
+    }
+
+    fun reset(resetPose: Pose2d) {
+        odometry.reset(resetPose)
+    }
+
+    val modulePositions: Array<SwerveModulePosition> get() = modules.map { m -> m.position }.toTypedArray()
+
+    val moduleVelocites: Array<SwerveModuleVelocity> get() = modules.map { m -> m.velocity }.toTypedArray()
+
+    val pose: Pose2d get() = odometry.pose
+
 }
