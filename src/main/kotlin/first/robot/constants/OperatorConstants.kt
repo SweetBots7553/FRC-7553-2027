@@ -14,7 +14,7 @@ object OperatorConstants {
         driveTrain.defaultCommand = driveTrain.drive(
             { -MathUtil.applyDeadband(controller.leftX, kDeadBand) * DriveTrainConstants.kSpeedFactor },
             { -MathUtil.applyDeadband(controller.leftY, kDeadBand) * DriveTrainConstants.kSpeedFactor },
-            { -MathUtil.applyDeadband(controller.leftY, kDeadBand) * DriveTrainConstants.kRotationFactor }
+            { -MathUtil.applyDeadband(controller.rightY, kDeadBand) * DriveTrainConstants.kRotationFactor }
         )
 
         return controller
