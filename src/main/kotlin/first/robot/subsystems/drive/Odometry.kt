@@ -14,13 +14,11 @@ import org.wpilib.system.Timer
 class Odometry(
     driveTrain: DriveTrain,
     kinematics: SwerveDriveKinematics,
-    initPose: Pose2d
+    initPose: Pose2d,
 ) {
     private val positions: () -> Array<SwerveModulePosition> = { driveTrain.modulePositions }
 
     private val gyro: Pigeon2 = Pigeon2(DriveTrainConstants.kPigeonId, CANBus(DriveTrainConstants.kPigeonCAN))
-    private val swerveOdometry: SwerveDriveOdometry = SwerveDriveOdometry(kinematics, gyro.rotation2d, positions())
-
     private val poseEstimator: SwerveDrivePoseEstimator = SwerveDrivePoseEstimator(
         kinematics,
         gyro.rotation2d,
@@ -30,14 +28,10 @@ class Odometry(
 
     fun update() {
         // photon stuff
-
-
-        swerveOdometry.update(gyro.rotation2d, positions())
         poseEstimator.update(gyro.rotation2d, positions())
     }
 
     fun reset(resetPose: Pose2d) {
-        swerveOdometry.resetPosition(gyro.rotation2d, positions(), resetPose)
         poseEstimator.resetPosition(gyro.rotation2d, positions(), resetPose)
     }
 
