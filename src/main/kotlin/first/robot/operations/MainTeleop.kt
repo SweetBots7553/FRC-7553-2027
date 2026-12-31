@@ -10,16 +10,12 @@ import org.wpilib.opmode.Teleop
 class MainTeleop(private val robot: Robot) : PeriodicOpMode() {
 
     override fun start() {
-        super.start()
-
-        this.addPeriodic({ robot.driveTrain.update() }, 0.05)
-
         val driveController = OperatorConstants.driverController(robot.driveTrain)
 
 
     }
 
     override fun end() {
-        super.end()
+
     }
 }

@@ -58,7 +58,7 @@ class Module(
         val velocityReq = VelocityDutyCycle(v.velocity / conversions.kDriveCircumference)
 
         // applies gear ratio
-        val angleSetpoint = v.angle.rotations * conversions.kSteerPositionConversionFactor
+        val angleSetpoint = v.angle.rotations / conversions.kSteerPositionConversionFactor
 
         steerMotor.closedLoopController.setSetpoint(
             angleSetpoint,
