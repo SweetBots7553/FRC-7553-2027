@@ -11,7 +11,7 @@ object OperatorConstants {
     fun driverController(driveTrain: DriveTrain): CommandXboxController {
         val controller = CommandXboxController(0)
 
-        driveTrain.defaultCommand = driveTrain.drive(
+        driveTrain.defaultCommand = driveTrain.driveRelative(
             { -MathUtil.applyDeadband(controller.leftX, kDeadBand) * DriveTrainConstants.kSpeedFactor },
             { -MathUtil.applyDeadband(controller.leftY, kDeadBand) * DriveTrainConstants.kSpeedFactor },
             { -MathUtil.applyDeadband(controller.rightY, kDeadBand) * DriveTrainConstants.kRotationFactor }

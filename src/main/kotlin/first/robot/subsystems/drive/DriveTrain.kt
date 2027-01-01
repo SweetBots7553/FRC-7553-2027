@@ -77,10 +77,26 @@ class DriveTrain : Mechanism {
         pairing.forEach { (v, m) -> m.setVelocity(v) }
     }
 
-    // command for drive
+    /**
+     * Sets the Chassis Speed, or Velocities
+     * @return Drive Command
+     */
     fun drive(x: () -> Double, y: () -> Double, r: () -> Double) = runRepeatedly {
         drive(ChassisVelocities(x(), y(), r()))
     }.named("drive")!!
+
+    /**
+     * Drive Relative to the Aliance team
+     * @return Drive Command
+     */
+    fun driveRelative(x: () -> Double, y: () -> Double, r: () -> Double) = runRepeatedly {
+        val heading = pose.rotation
+        val v = ChassisVelocities(x(), y(), r())
+        val relative = v.toFieldRelative(heading)
+
+        drive(relative)
+
+    }.named("drive_relative")!!
 
 
     fun update() {
