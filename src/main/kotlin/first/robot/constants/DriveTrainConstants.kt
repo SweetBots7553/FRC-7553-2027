@@ -1,5 +1,6 @@
 package first.robot.constants
 
+import com.ctre.phoenix6.configs.CurrentLimitsConfigs
 import com.ctre.phoenix6.configs.TalonFXConfiguration
 import com.revrobotics.spark.config.SparkBaseConfig
 import com.revrobotics.spark.config.SparkMaxConfig
@@ -8,6 +9,9 @@ import first.robot.subsystems.drive.ModuleConversions
 import org.wpilib.hardware.bus.CANPort
 import org.wpilib.math.geometry.Translation2d
 import org.wpilib.units.Units
+import org.wpilib.units.Units.Meters
+import org.wpilib.units.Units.Millimeters
+import org.wpilib.units.measure.Distance
 import kotlin.math.PI
 
 
@@ -29,12 +33,13 @@ import kotlin.math.PI
 object DriveTrainConstants {
 
     // meters
-    private const val kTrackWidth = 1.0
+    private val kTrackWidth = Millimeters.of(1.0)
+    private val kTrackWidthMeters = kTrackWidth.`in`(Meters)
 
-    val kFrontLeftTranslation: Translation2d = Translation2d(1.0, 1.0) * kTrackWidth
-    val kFrontRightTranslation: Translation2d = Translation2d(1.0, -1.0) * kTrackWidth
-    val kBackLeftTranslation: Translation2d = Translation2d(-1.0, 1.0) * kTrackWidth
-    val kBackRightTranslation: Translation2d = Translation2d(-1.0, -1.0) * kTrackWidth
+    val kFrontLeftTranslation: Translation2d = Translation2d(1.0, 1.0) * kTrackWidthMeters
+    val kFrontRightTranslation: Translation2d = Translation2d(1.0, -1.0) * kTrackWidthMeters
+    val kBackLeftTranslation: Translation2d = Translation2d(-1.0, 1.0) * kTrackWidthMeters
+    val kBackRightTranslation: Translation2d = Translation2d(-1.0, -1.0) * kTrackWidthMeters
 
     val kFrontLeftId = ModuleCANID(0, 1, 0, CANPort.CAN_S2)
     val kFrontRightId = ModuleCANID(2, 3, 0, CANPort.CAN_S2)

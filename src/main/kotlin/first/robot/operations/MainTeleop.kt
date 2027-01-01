@@ -15,6 +15,10 @@ class MainTeleop(private val robot: Robot) : PeriodicOpMode() {
 
     }
 
+    override fun periodic() {
+
+    }
+
     override fun end() {
 
     }

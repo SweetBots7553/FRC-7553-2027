@@ -8,12 +8,14 @@ import org.wpilib.opmode.PeriodicOpMode
 @Autonomous(name = "MainAuto", group = "Main")
 class MainAutomonus(private val robot: Robot) : PeriodicOpMode() {
     override fun start() {
-        this.addPeriodic({ robot.driveTrain.update() }, 0.05)
 
-        super.start()
+    }
+
+    override fun periodic() {
+
     }
 
     override fun end() {
-        super.end()
+
     }
 }
