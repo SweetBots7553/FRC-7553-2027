@@ -40,7 +40,7 @@ class Module(
     driveConfig: TalonFXConfiguration,
     steerConfig: SparkMaxConfig
 ) {
-    private val driveMotor: TalonFX = TalonFX(canID.driveCANID, CANBus(canID.canPort))
+    val driveMotor: TalonFX = TalonFX(canID.driveCANID, CANBus(canID.canPort))
     private val steerMotor: SparkMax = SparkMax(canID.canPort, canID.steerCANID, SparkLowLevel.MotorType.kBrushless)
 
     private val canEncoder: CANcoder = CANcoder(canID.canCoderID, CANBus(canID.canPort))

@@ -1,6 +1,7 @@
 package first.robot.subsystems.drive
 
 
+import com.ctre.phoenix6.Orchestra
 import first.robot.constants.DriveTrainConstants
 import org.wpilib.command3.Mechanism
 import org.wpilib.math.geometry.Pose2d
@@ -9,12 +10,14 @@ import org.wpilib.math.kinematics.ChassisVelocities
 import org.wpilib.math.kinematics.SwerveDriveKinematics
 import org.wpilib.math.kinematics.SwerveModulePosition
 import org.wpilib.math.kinematics.SwerveModuleVelocity
+import org.wpilib.system.Filesystem
 
 class DriveTrain : Mechanism {
 
     private val modules: List<Module>
     private val kinematics: SwerveDriveKinematics
     private val odometry: Odometry
+    private val music: DriveMusic
 
     init {
         // modules
@@ -59,9 +62,11 @@ class DriveTrain : Mechanism {
         kinematics = SwerveDriveKinematics(*translations)
 
         odometry = Odometry(this, kinematics, Pose2d())
-    }
 
-    // config of motors
+        // acts like a pointer so wont be an issue
+        val motors = modules.map { m -> m.driveMotor }
+        music = DriveMusic(motors)
+    }
 
     // updates the states and then applies them
     private fun drive(speeds: ChassisVelocities) {
@@ -91,16 +96,6 @@ class DriveTrain : Mechanism {
         drive(relative)
     }.named("drive_relative")!!
 
-    // private var reqHeading = Rotation2d()
-
-    // fun adjustHeading() = run {
-    //     val currentHeading = pose.rotation
-    //     val rotationDelta = reqHeading.relativeTo(currentHeading)
-
-
-    // }.named("drive_adjust_heading")!!
-
-
     fun stop() = run {
         drive(ChassisVelocities())
     }.named("drive_stop")!!
@@ -118,5 +113,19 @@ class DriveTrain : Mechanism {
     val moduleVelocites: Array<SwerveModuleVelocity> get() = modules.map { m -> m.velocity }.toTypedArray()
 
     val pose: Pose2d get() = odometry.pose
+
+    // music
+
+    fun musicPlay() = run {
+        music.play()
+    }.named("music_play")!!
+
+    fun musicStop() = run {
+        music.stop()
+    }.named("music_stop")!!
+
+    fun musicPause() = run {
+        music.pause()
+    }.named("music_pause")!!
 
 }

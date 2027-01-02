@@ -1,3 +1,4 @@
+import first.robot.Robot
 import first.robot.constants.DriveTrainConstants
 import first.robot.subsystems.drive.DriveTrain
 import org.wpilib.command3.button.CommandXboxController
@@ -20,7 +21,7 @@ object OperatorConstants {
         return controller
     }
 
-    fun coDriverController(): CommandXboxController {
+    fun coDriverController(robot: Robot): CommandXboxController {
         val controller = CommandXboxController(1)
 
 
