@@ -1,16 +1,10 @@
 package first.robot.subsystems.drive
 
 
-import com.ctre.phoenix6.CANBus
-import com.ctre.phoenix6.hardware.TalonFX
-import com.revrobotics.spark.SparkLowLevel.MotorType
-import com.revrobotics.spark.SparkMax
 import first.robot.constants.DriveTrainConstants
-import org.wpilib.command3.Command
 import org.wpilib.command3.Mechanism
-import org.wpilib.hardware.bus.CANPort
 import org.wpilib.math.geometry.Pose2d
-import org.wpilib.math.geometry.Translation2d
+import org.wpilib.math.geometry.Rotation2d
 import org.wpilib.math.kinematics.ChassisVelocities
 import org.wpilib.math.kinematics.SwerveDriveKinematics
 import org.wpilib.math.kinematics.SwerveModulePosition
@@ -95,9 +89,21 @@ class DriveTrain : Mechanism {
         val relative = v.toFieldRelative(heading)
 
         drive(relative)
-
     }.named("drive_relative")!!
 
+    // private var reqHeading = Rotation2d()
+
+    // fun adjustHeading() = run {
+    //     val currentHeading = pose.rotation
+    //     val rotationDelta = reqHeading.relativeTo(currentHeading)
+
+
+    // }.named("drive_adjust_heading")!!
+
+
+    fun stop() = run {
+        drive(ChassisVelocities())
+    }.named("drive_stop")!!
 
     fun update() {
         odometry.update()
